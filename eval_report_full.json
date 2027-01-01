@@ -1,0 +1,98 @@
+{
+  "accuracy": {
+    "deterministic_unit_checks": {
+      "passed": 11,
+      "total": 11,
+      "failures": []
+    },
+    "ground_truth_extraction": {
+      "samples_tested": 3,
+      "name_accuracy": 1.0,
+      "email_accuracy": 1.0,
+      "skill_precision": 0.811,
+      "skill_recall": 0.897,
+      "skill_f1": 0.846,
+      "mean_latency_s": 2.34
+    }
+  },
+  "reliability": {
+    "resumes_attempted": 15,
+    "resumes_succeeded": 15,
+    "success_rate": 1.0,
+    "failures": []
+  },
+  "latency": {
+    "jd_extraction_s": 2.36,
+    "resume_mean_s": 17.55,
+    "resume_median_s": 17.35,
+    "resume_p95_s": 24.25,
+    "resume_max_s": 24.25,
+    "scoring_and_ranking_ms": 0.032
+  },
+  "faithfulness": {
+    "jd_skill_grounded_rate": 0.643,
+    "resume_name_grounded_rate": 1.0,
+    "resume_email_grounded_rate": 1.0,
+    "resume_cgpa_grounded_rate": 1.0,
+    "resume_skill_grounded_rate": 0.989,
+    "ungrounded_skill_samples": [
+      {
+        "file": "ArchitBagad.pdf",
+        "ungrounded_skills": [
+          "DL"
+        ]
+      },
+      {
+        "file": "Ashish Raj 24PCS007 (1) - Ashish Raj.pdf",
+        "ungrounded_skills": [
+          "DL",
+          "Cybersecurity",
+          "PenTesting"
+        ]
+      },
+      {
+        "file": "Deepika_Sidral_VIT.pdf",
+        "ungrounded_skills": [
+          "Cloudflare Workers"
+        ]
+      }
+    ]
+  },
+  "top_ranked_preview": [
+    {
+      "rank": 1,
+      "name": "Archit Bagad",
+      "combined_score": 52.1,
+      "skill_match_pct": 37.8,
+      "normalized_cgpa": 8.56
+    },
+    {
+      "rank": 2,
+      "name": "Deepika Sidral",
+      "combined_score": 45.3,
+      "skill_match_pct": 24.4,
+      "normalized_cgpa": 9.4
+    },
+    {
+      "rank": 3,
+      "name": "ASHISH SHADIJA",
+      "combined_score": 41.5,
+      "skill_match_pct": 21.1,
+      "normalized_cgpa": 8.92
+    },
+    {
+      "rank": 4,
+      "name": "Anshul Khaire",
+      "combined_score": 39.9,
+      "skill_match_pct": 20.1,
+      "normalized_cgpa": 8.62
+    },
+    {
+      "rank": 5,
+      "name": "Asmita Ashok Pawar",
+      "combined_score": 39.0,
+      "skill_match_pct": 16.7,
+      "normalized_cgpa": 9.09
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+[
+  {
+    "id": "resume_101",
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@example.com",
+    "summary": "Computer Science graduate with experience building backend services and REST APIs. Interested in backend software engineering roles.",
+    "education": [
+      {
+        "degree": "B.E. Computer Engineering",
+        "institution": "Pune Institute of Technology",
+        "graduation_year": 2025
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "Spring Boot",
+      "SQL",
+      "REST APIs",
+      "Git"
+    ],
+    "experience": [
+      {
+        "title": "Software Engineering Intern",
+        "company": "TechNova",
+        "duration": "Jan 2025 - Jun 2025",
+        "responsibilities": [
+          "Developed REST endpoints using Spring Boot",
+          "Optimized SQL queries for internal reporting",
+          "Wrote unit tests and fixed backend bugs"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Task Management API",
+        "description": "Built a REST API with user authentication, task CRUD operations, and role-based access."
+      }
+    ]
+  },
+  {
+    "id": "resume_102",
+    "name": "Meera Iyer",
+    "email": "meera.iyer@example.com",
+    "summary": "Entry-level data scientist skilled in Python, machine learning, data analysis, and communicating insights from structured datasets.",
+    "education": [
+      {
+        "degree": "B.Tech. Artificial Intelligence and Data Science",
+        "institution": "Western Valley University",
+        "graduation_year": 2026
+      }
+    ],
+    "skills": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "SQL",
+      "Matplotlib",
+      "Machine Learning"
+    ],
+    "experience": [
+      {
+        "title": "Data Science Intern",
+        "company": "InsightWorks",
+        "duration": "May 2025 - Aug 2025",
+        "responsibilities": [
+          "Cleaned and explored customer datasets",
+          "Trained classification models and evaluated performance",
+          "Created visual reports for business stakeholders"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Customer Churn Prediction",
+        "description": "Compared logistic regression and random forest models to predict customer churn."
+      }
+    ]
+  },
+  {
+    "id": "resume_103",
+    "name": "Kabir Patel",
+    "email": "kabir.patel@example.com",
+    "summary": "Frontend developer with hands-on experience creating responsive web interfaces and integrating frontend applications with APIs.",
+    "education": [
+      {
+        "degree": "B.Sc. Information Technology",
+        "institution": "City College",
+        "graduation_year": 2024
+      }
+    ],
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Node.js"
+    ],
+    "experience": [
+      {
+        "title": "Frontend Developer Intern",
+        "company": "PixelCraft",
+        "duration": "Feb 2024 - Jul 2024",
+        "responsibilities": [
+          "Built reusable React components",
+          "Integrated REST APIs into dashboard pages",
+          "Improved mobile responsiveness and accessibility"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Job Portal Interface",
+        "description": "Created a responsive job portal UI with search, filters, and application tracking."
+      }
+    ]
+  },
+  {
+    "id": "resume_104",
+    "name": "Diya Nair",
+    "email": "diya.nair@example.com",
+    "summary": "Recent graduate interested in cloud and DevOps engineering, with practical experience automating deployments and working with containerized applications.",
+    "education": [
+      {
+        "degree": "B.E. Information Technology",
+        "institution": "Northshore Engineering College",
+        "graduation_year": 2025
+      }
+    ],
+    "skills": [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "Jenkins",
+      "Python",
+      "Bash",
+      "Git"
+    ],
+    "experience": [
+      {
+        "title": "Cloud Engineering Intern",
+        "company": "CloudBridge",
+        "duration": "Jun 2024 - Nov 2024",
+        "responsibilities": [
+          "Created Docker images for development services",
+          "Assisted with CI/CD pipeline maintenance",
+          "Wrote scripts to automate routine deployment checks"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Containerized Web App",
+        "description": "Containerized a sample web application and configured a basic CI pipeline."
+      }
+    ]
+  },
+  {
+    "id": "resume_105",
+    "name": "Rohan Deshmukh",
+    "email": "rohan.deshmukh@example.com",
+    "summary": "Software engineering student with a foundation in algorithms, object-oriented programming, and database systems. Seeking an entry-level developer role.",
+    "education": [
+      {
+        "degree": "B.Tech. Computer Science",
+        "institution": "Riverbend University",
+        "graduation_year": 2026
+      }
+    ],
+    "skills": [
+      "Java",
+      "C++",
+      "Data Structures",
+      "Algorithms",
+      "OOP",
+      "MySQL",
+      "Git"
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "name": "Library Management System",
+        "description": "Developed a Java application to manage books, members, borrowing, and returns using a relational database."
+      },
+      {
+        "name": "Algorithm Visualizer",
+        "description": "Built a simple interface to visualize sorting and searching algorithms."
+      }
+    ]
+  }
+]

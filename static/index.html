@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Scoring & Ranking</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 1.65rem; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary { background: #1f2937; color: var(--text); border: 1px solid #374151; }
+    .btn-secondary:hover { background: #374151; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input[type="file"], textarea, select, input[type="number"], input[type="text"] {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .filters-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .status {
+      margin: 14px 0;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status.info { display: block; background: #1e3a8a33; border: 1px solid #3b82f6; color: #bfdbfe; }
+    .status.error { display: block; background: #7f1d1d33; border: 1px solid #ef4444; color: #fecaca; }
+    .jd-skills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .badge-jd { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; }
+    .badge-match { background: #064e3b; color: #a7f3d0; }
+    .badge-miss { background: #3f1d2b; color: #fda4af; }
+    .candidate-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .candidate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rank-pill {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      margin-right: 10px;
+    }
+    .metrics { display: flex; gap: 16px; flex-wrap: wrap; }
+    .metric {
+      background: #0f172a;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 6px 12px;
+      text-align: center;
+      min-width: 96px;
+    }
+    .metric-val { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .metric-lbl { font-size: 0.72rem; color: var(--muted); }
+    .skills-row { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .row-label { font-size: 0.8rem; color: var(--muted); margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AI Resume Scoring &amp; Ranking</h1>
+        <div class="subtitle">Upload a Job Description &amp; Resumes — rank by Skill Score, CGPA, or Combined Priority</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" id="demoBtn" type="button">Run Sample Demo (5 Resumes)</button>
+        <a class="btn btn-secondary" href="/docs" target="_blank" style="text-decoration:none;">API Docs</a>
+      </div>
+    </header>
+
+    <form id="uploadForm">
+      <div class="grid">
+        <div class="card">
+          <h2>1. Job Description</h2>
+          <label for="jdFile">Upload JD (.pdf, .docx, .txt)</label>
+          <input type="file" id="jdFile" accept=".pdf,.docx,.txt" />
+          <label for="jdText">Or paste JD text</label>
+          <textarea id="jdText" placeholder="Paste job description here if not uploading a file..."></textarea>
+        </div>
+
+        <div class="card">
+          <h2>2. Candidate Resumes</h2>
+          <label for="resumeFiles">Upload multiple resumes (.pdf, .docx)</label>
+          <input type="file" id="resumeFiles" multiple accept=".pdf,.docx,.txt" />
+          <div style="font-size:0.83rem; color:var(--muted); margin-top:6px;">
+            Tip: After the first analysis, you can switch ranking mode, priority, and CGPA filters below <strong>instantly</strong> without re-calling the LLM.
+          </div>
+          <div style="margin-top: 16px;">
+            <button class="btn btn-primary" id="analyzeBtn" type="submit" style="width:100%;">Analyze &amp; Rank Resumes</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h2 style="margin:0;">3. Ranking &amp; Filters</h2>
+        <button class="btn btn-secondary" id="exportBtn" type="button" style="display:none;">Export CSV</button>
+      </div>
+      <div class="filters-bar">
+        <div>
+          <label for="rankBy">Rank By</label>
+          <select id="rankBy">
+            <option value="combined">Skills Score + CGPA (Combined)</option>
+            <option value="skills">Skills Score Only</option>
+            <option value="cgpa">CGPA Only</option>
+          </select>
+        </div>
+        <div id="priorityWrap">
+          <label for="priority">Combined Priority</label>
+          <select id="priority">
+            <option value="skills">Prioritize Skills (70% Skills / 30% CGPA)</option>
+            <option value="balanced">Balanced (50% Skills / 50% CGPA)</option>
+            <option value="cgpa">Prioritize CGPA (30% Skills / 70% CGPA)</option>
+          </select>
+        </div>
+        <div>
+          <label for="minCgpa">Min CGPA (out of 10)</label>
+          <input type="number" id="minCgpa" min="0" max="10" step="0.1" value="0" />
+        </div>
+        <div>
+          <label for="minSkillPct">Min Skill Match (%)</label>
+          <input type="number" id="minSkillPct" min="0" max="100" step="5" value="0" />
+        </div>
+        <div>
+          <label for="requiredSkill">Must-Have Skill</label>
+          <input type="text" id="requiredSkill" placeholder="e.g. Python" />
+        </div>
+      </div>
+    </div>
+
+    <div id="statusBox" class="status"></div>
+
+    <div id="jdSection" class="card" style="display:none; margin-bottom:20px;">
+      <h2>Extracted JD Skills &amp; Weights</h2>
+      <div id="jdSkillsWrap" class="jd-skills-wrap"></div>
+    </div>
+
+    <div id="resultsSection"></div>
+  </div>
+
+  <script>
+    let currentAnalysisId = null;
+
+    const statusBox = document.getElementById("statusBox");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const demoBtn = document.getElementById("demoBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const rankByEl = document.getElementById("rankBy");
+    const priorityEl = document.getElementById("priority");
+    const priorityWrap = document.getElementById("priorityWrap");
+    const minCgpaEl = document.getElementById("minCgpa");
+    const minSkillPctEl = document.getElementById("minSkillPct");
+    const requiredSkillEl = document.getElementById("requiredSkill");
+
+    function setStatus(msg, type = "info") {
+      statusBox.className = "status " + type;
+      statusBox.textContent = msg;
+    }
+
+    function clearStatus() {
+      statusBox.className = "status";
+      statusBox.textContent = "";
+    }
+
+    function getFilterParams() {
+      return new URLSearchParams({
+        rank_by: rankByEl.value,
+        priority: priorityEl.value,
+        min_cgpa: minCgpaEl.value || "0",
+        min_skill_pct: minSkillPctEl.value || "0",
+        required_skill: requiredSkillEl.value.trim(),
+      });
+    }
+
+    function renderResults(data) {
+      currentAnalysisId = data.analysis_id;
+      exportBtn.style.display = "inline-block";
+
+      const jdSec = document.getElementById("jdSection");
+      const jdWrap = document.getElementById("jdSkillsWrap");
+      jdSec.style.display = "block";
+      jdWrap.innerHTML = data.jd_skills
+        .map(s => `<span class="badge badge-jd">${s.skill_name} (w: ${s.skill_weight})</span>`)
+        .join("");
+
+      const resSec = document.getElementById("resultsSection");
+      if (!data.ranked_candidates.length) {
+        resSec.innerHTML = `<div class="card">No candidates match the selected filters (0 of ${data.total_resumes} shown).</div>`;
+        return;
+      }
+
+      resSec.innerHTML = data.ranked_candidates.map(c => `
+        <div class="candidate-card">
+          <div class="candidate-top">
+            <div>
+              <span class="rank-pill">#${c.rank}</span>
+              <strong style="font-size:1.1rem;">${c.name}</strong>
+              <span style="color:var(--muted); font-size:0.85rem; margin-left:8px;">${c.email || "No email"} · ${c.filename}</span>
+            </div>
+            <div class="metrics">
+              <div class="metric">
+                <div class="metric-val">${c.combined_score}%</div>
+                <div class="metric-lbl">Combined</div>
+              </div>
+              <div class="metric">
+                <div class="metric-val">${c.skill_match_pct}%</div>
+                <div class="metric-lbl">Skill Match</div>
+              </div>
+              <div class="metric">
+                <div class="metric-val">${c.normalized_cgpa > 0 ? c.normalized_cgpa + "/10" : "N/A"}</div>
+                <div class="metric-lbl">CGPA</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:0.88rem; color:#d1d5db; margin-bottom:8px;">${c.summary || ""}</div>
+          <div class="skills-row">
+            <span class="row-label">Matched:</span>
+            ${c.matched_skills.length ? c.matched_skills.map(s => `<span class="badge badge-match">${s}</span>`).join("") : '<span style="color:var(--muted); font-size:0.82rem;">None</span>'}
+          </div>
+          <div class="skills-row">
+            <span class="row-label">Missing JD Skills:</span>
+            ${c.missing_skills.slice(0, 8).map(s => `<span class="badge badge-miss">${s}</span>`).join("")}
+            ${c.missing_skills.length > 8 ? `<span style="color:var(--muted); font-size:0.8rem;">+${c.missing_skills.length - 8} more</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function rerank() {
+      if (!currentAnalysisId) return;
+      const params = getFilterParams();
+      const resp = await fetch(`/api/rank/${currentAnalysisId}?${params.toString()}`);
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus(data.detail || "Failed to re-rank.", "error");
+        return;
+      }
+      renderResults(data);
+    }
+
+    rankByEl.addEventListener("change", () => {
+      priorityWrap.style.display = rankByEl.value === "combined" ? "block" : "none";
+      rerank();
+    });
+    priorityEl.addEventListener("change", rerank);
+    minCgpaEl.addEventListener("input", rerank);
+    minSkillPctEl.addEventListener("input", rerank);
+    requiredSkillEl.addEventListener("input", rerank);
+
+    exportBtn.addEventListener("click", () => {
+      if (!currentAnalysisId) return;
+      const params = getFilterParams();
+      window.location.href = `/api/export/${currentAnalysisId}?${params.toString()}`;
+    });
+
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const jdFile = document.getElementById("jdFile").files[0];
+      const jdText = document.getElementById("jdText").value.trim();
+      const resumeFiles = document.getElementById("resumeFiles").files;
+
+      if (!jdFile && !jdText) {
+        setStatus("Please upload a JD file or paste JD text.", "error");
+        return;
+      }
+      if (!resumeFiles.length) {
+        setStatus("Please select at least one resume file.", "error");
+        return;
+      }
+
+      const formData = new FormData();
+      if (jdFile) formData.append("jd_file", jdFile);
+      formData.append("jd_text", jdText);
+      for (const f of resumeFiles) formData.append("resume_files", f);
+      formData.append("rank_by", rankByEl.value);
+      formData.append("priority", priorityEl.value);
+      formData.append("min_cgpa", minCgpaEl.value || "0");
+      formData.append("min_skill_pct", minSkillPctEl.value || "0");
+      formData.append("required_skill", requiredSkillEl.value.trim());
+
+      analyzeBtn.disabled = true;
+      demoBtn.disabled = true;
+      setStatus("Extracting skills, CGPA, and scoring resumes with Groq LLM...", "info");
+
+      try {
+        const resp = await fetch("/api/analyze", { method: "POST", body: formData });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Analysis failed.");
+        clearStatus();
+        renderResults(data);
+      } catch (err) {
+        setStatus(err.message, "error");
+      } finally {
+        analyzeBtn.disabled = false;
+        demoBtn.disabled = false;
+      }
+    });
+
+    demoBtn.addEventListener("click", async () => {
+      analyzeBtn.disabled = true;
+      demoBtn.disabled = true;
+      setStatus("Running live demo on sample JD and 5 resumes...", "info");
+      try {
+        const params = new URLSearchParams({
+          limit: "5",
+          rank_by: rankByEl.value,
+          priority: priorityEl.value,
+        });
+        const resp = await fetch(`/api/demo?${params.toString()}`, { method: "POST" });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Demo failed.");
+        clearStatus();
+        renderResults(data);
+      } catch (err) {
+        setStatus(err.message, "error");
+      } finally {
+        analyzeBtn.disabled = false;
+        demoBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

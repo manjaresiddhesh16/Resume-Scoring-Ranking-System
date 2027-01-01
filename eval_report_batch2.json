@@ -1,0 +1,89 @@
+{
+  "accuracy": {
+    "deterministic_unit_checks": {
+      "passed": 11,
+      "total": 11,
+      "failures": []
+    },
+    "ground_truth_extraction": {
+      "samples_tested": 3,
+      "name_accuracy": 1.0,
+      "email_accuracy": 1.0,
+      "skill_precision": 0.897,
+      "skill_recall": 0.897,
+      "skill_f1": 0.897,
+      "mean_latency_s": 1.28
+    }
+  },
+  "reliability": {
+    "resumes_attempted": 10,
+    "resumes_succeeded": 9,
+    "success_rate": 0.9,
+    "failures": [
+      {
+        "file": "hhwbjntokepdf_copy.pdf",
+        "error": "Groq structured extraction failed: Error code: 400 - {'error': {'message': \"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/summary' does not validate with /properties/summary/type: expected string, but got null\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': '{\"name\":null,\"email\":null,\"summary\":null,\"cgpa\":null,\"cgpa_scale\":null,\"education\":null,\"skills\":[]}'}}"
+      }
+    ]
+  },
+  "latency": {
+    "jd_extraction_s": 2.15,
+    "resume_mean_s": 13.66,
+    "resume_median_s": 15.67,
+    "resume_p95_s": 24.58,
+    "resume_max_s": 24.58,
+    "scoring_and_ranking_ms": 0.028
+  },
+  "faithfulness": {
+    "jd_skill_grounded_rate": 0.818,
+    "resume_name_grounded_rate": 1.0,
+    "resume_email_grounded_rate": 1.0,
+    "resume_cgpa_grounded_rate": 1.0,
+    "resume_skill_grounded_rate": 0.997,
+    "ungrounded_skill_samples": [
+      {
+        "file": "Jidnya_Jadhav_VIT_Resume.pdf",
+        "ungrounded_skills": [
+          "DSA"
+        ]
+      }
+    ]
+  },
+  "top_ranked_preview": [
+    {
+      "rank": 1,
+      "name": "GAURANG GULHANE",
+      "combined_score": 55.4,
+      "skill_match_pct": 40.0,
+      "normalized_cgpa": 9.12
+    },
+    {
+      "rank": 2,
+      "name": "GOURI DATTATRAY BHAPKAR",
+      "combined_score": 48.8,
+      "skill_match_pct": 30.0,
+      "normalized_cgpa": 9.26
+    },
+    {
+      "rank": 3,
+      "name": "Ishan Kale",
+      "combined_score": 45.9,
+      "skill_match_pct": 28.0,
+      "normalized_cgpa": 8.78
+    },
+    {
+      "rank": 4,
+      "name": "JAYRAJ DHAIGUDE",
+      "combined_score": 45.0,
+      "skill_match_pct": 28.0,
+      "normalized_cgpa": 8.46
+    },
+    {
+      "rank": 5,
+      "name": "JIDNYA JADHAV",
+      "combined_score": 43.2,
+      "skill_match_pct": 25.3,
+      "normalized_cgpa": 8.49
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets & local scratch files
+.env
+tempCodeRunnerFile.py
+
+# Private candidate resumes (keep sample_resumes.json for public demos)
+resumes/
+Resume for Freshers - Priyanshu Singh.docx
